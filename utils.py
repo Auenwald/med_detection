@@ -9,47 +9,6 @@ import numpy as np
 
 
 def get_train_transforms():
-    # return A.Compose([
-    #     A.Affine(
-    #         scale=(0.97, 1.03),
-    #         translate_percent=(0.0, 0.03),
-    #         rotate=(-7, 7),
-    #         shear=0.0,
-    #         interpolation=cv2.INTER_LINEAR,
-    #         mask_interpolation=cv2.INTER_NEAREST,
-    #         border_mode=cv2.BORDER_REFLECT_101,
-    #         fill=0,          # Bildfüllung bei BORDER_CONSTANT
-    #         fill_mask=0,     # Maskenfüllung
-    #         p=0.5,
-    #     ),
-    #     A.HorizontalFlip(p=0.3),
-    #     A.ElasticTransform(
-    #         alpha=10,
-    #         sigma=6,
-    #         interpolation=cv2.INTER_LINEAR,
-    #         mask_interpolation=cv2.INTER_NEAREST,
-    #         border_mode=cv2.BORDER_REFLECT_101,
-    #         fill=0,
-    #         fill_mask=0,
-    #         approximate=False,
-    #         same_dxdy=True,
-    #         p=0.15,
-    #     ),
-    #     A.GaussianBlur(blur_limit=(3, 5), p=0.15),
-    #     A.GaussNoise(
-    #         std_range=(0.02, 0.06),   # ~ 5–15/255 bei uint8
-    #         mean_range=(0.0, 0.0),
-    #         per_channel=False,
-    #         noise_scale_factor=1.0,
-    #         p=0.25,
-    #     ),
-    #     A.RandomGamma(gamma_limit=(90, 110), p=0.25),
-    #     A.RandomBrightnessContrast(brightness_limit=0.08, contrast_limit=0.08, p=0.25),
-    #     A.CLAHE(clip_limit=(1.5, 2.0), tile_grid_size=(8, 8), p=0.15),
-    #     A.Normalize(mean=(0.5,), std=(0.25,)),
-    #     ToTensorV2(transpose_mask=True),
-    # ])
-
 
     return A.Compose([
         A.Affine(
