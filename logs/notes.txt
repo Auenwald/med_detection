@@ -1,0 +1,63 @@
+Baseline 1 % Data
+Dice 71.11 +- 2.98
+IoU Tumor 55.23 +- 3.57
+
+
+Image + DCT 1 % Data
+Dice 73.36 +- 1.41
+ioU Tumor 57.94 +- 1.76
+
+
+
+Image + EDGE 1 % Data
+Dice 72.83 +- 2.12 
+IoU Tumor 57.31 +- 2.15 
+
+
+Image + FFT 1 % Data
+Dice 70.83 +- 5.86
+IoU Tumor 55.05 +- 6.92
+
+
+
+
+Baseline 5 % Data
+Dice 81.85 +- 1.13
+IoU Tumor 69.28 +- 1.21
+
+
+Image + EDGE 5 % Data 
+Dice 83.05 +- 0.45
+IoU Tumor 71.01 +- 0.80
+
+
+Image + DCT 5 % Data
+Dice 82.85 +- 0.17 
+IoU Tumor 69.85 +- 0.25
+
+
+
+Image + FFT 5 % Data 
+Dice 81.70 +- 0.25
+IoU Tumor 69.06 +- 0.36
+
+
+
+Baseline 10 % Data
+Dice 84.25 +- 1.35 
+IoU Tumor 72.80 +- 2.03
+
+
+Image + DCT 10 % Data
+Dice 83.95 +- 0.61
+IoU Tumor 72.34 +- 1.13
+
+
+Image + Edge 10 % Data
+Dice 84.28 +- 0.95
+IoU Tumor 72.84 +- 1.41
+
+
+Image + FFT 10 % Data
+Dice 84.41 +- 0.73
+IoU Tumor 73.03 +- 1.09

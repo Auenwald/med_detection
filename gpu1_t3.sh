@@ -1,0 +1,3 @@
+python3 train.py --epochs 30 --lr 5e-5 --batch_size 8 --mode edge --split 25 --select_metric dice --gpu 4 --seed 0 --ckpt_path ./checkpoints/baseline_seed0_split25.pt --log_path ./logs/baseline_seed0_split25.json
+python3 train.py --epochs 30 --lr 5e-5 --batch_size 8 --mode edge --split 25 --select_metric dice --gpu 4 --seed 1 --ckpt_path ./checkpoints/baseline_seed1_split25.pt --log_path ./logs/baseline_seed1_split25.json
+python3 train.py --epochs 30 --lr 5e-5 --batch_size 8 --mode edge --split 25 --select_metric dice --gpu 1 --seed 2 --ckpt_path ./checkpoints/baseline_seed2_split25.pt --log_path ./logs/baseline_seed2_split25.json

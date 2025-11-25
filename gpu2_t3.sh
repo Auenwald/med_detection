@@ -1,0 +1,2 @@
+python3 train_crossattention.py --epochs 30 --lr 5e-5 --batch_size 8 --mode dct --split 50 --select_metric dice --gpu 2 --seed 1 --ckpt_path ./checkpoints/dct_seed1_split50.pt --log_path ./logs/dct_seed1_split50.json
+python3 train_crossattention.py --epochs 30 --lr 5e-5 --batch_size 8 --mode dct --split 50 --select_metric dice --gpu 2 --seed 2 --ckpt_path ./checkpoints/dct_seed2_split50.pt --log_path ./logs/dct_seed2_split50.json

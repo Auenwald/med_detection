@@ -1,0 +1,2 @@
+python3 train_crossattention.py --epochs 30 --lr 5e-5 --batch_size 8 --mode fft --split 100 --select_metric dice --gpu 4 --seed 1 --ckpt_path ./checkpoints/fft_seed1_split100.pt --log_path ./logs/fft_seed1_split100.json
+python3 train_crossattention.py --epochs 30 --lr 5e-5 --batch_size 8 --mode fft --split 100 --select_metric dice --gpu 4 --seed 2 --ckpt_path ./checkpoints/fft_seed2_split100.pt --log_path ./logs/fft_seed2_split100.json
