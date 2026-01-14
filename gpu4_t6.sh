@@ -1,1 +1,0 @@
-python3 train_crossattention.py --epochs 30 --lr 5e-5 --batch_size 8 --mode edge --split 50 --select_metric dice --gpu 4 --seed 2 --ckpt_path ./checkpoints/edge_seed2_split50.pt --log_path ./logs/edge_seed2_split50.json

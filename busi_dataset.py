@@ -15,10 +15,10 @@ class BUSIDataset(Dataset):
         self.root_dir = Path(root_dir)
         self.transform = transform
 
-
         img_dir = self.root_dir / "Dataset_BUSI_with_GT/images/"
 
         self.images = sorted(img_dir.rglob('*.png'))
+
         
 
     def __getitem__(self, index):

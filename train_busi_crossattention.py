@@ -9,8 +9,10 @@ import utils_busi as utils
 import random
 import numpy as np
 import torch
-import crossattention_segformer
+import crossattention_segformer_resnet as crossattention_segformer
 
+
+from losses import soft_dice_loss
 
 
 def _bin_metrics_from_confmat(confmat: torch.Tensor, eps: float = 1e-6):
@@ -150,43 +152,43 @@ def main():
     set_seed(SEED)
     rng = np.random.default_rng(SEED)
 
-    # breast_dataset_train = BreastDataset('./seg', split='train', transform=utils.get_train_transforms())
-    # breast_dataset_val = BreastDataset('./seg', split='val', transform=utils.get_val_transforms())
-    # breast_dataset_test = BreastDataset('./seg', split='test', transform=utils.get_val_transforms())
+    # 1) Split-Indizes einmal bestimmen (ohne Transforms; nur len() nötig)
+    full_for_split = BUSIDataset('./busi', transform=None)
+    n_total = len(full_for_split)
 
-
-    full_dataset = BUSIDataset('./busi', transform=utils.get_train_transforms())
-    n_total = len(full_dataset)
-
-    rng = np.random.default_rng(42)
+    rng_split = np.random.default_rng(42)   # fix -> immer gleicher Split
     all_indices = np.arange(n_total)
-    rng.shuffle(all_indices)
+    rng_split.shuffle(all_indices)
 
-    train_ratio, val_ratio, test_ratio = 0.7, 0.15, 0.15
+    train_ratio, val_ratio = 0.7, 0.15
     n_train = int(train_ratio * n_total)
     n_val   = int(val_ratio * n_total)
-    n_test  = n_total - n_train - n_val
 
     train_idx = all_indices[:n_train]
     val_idx   = all_indices[n_train:n_train+n_val]
     test_idx  = all_indices[n_train+n_val:]
 
-    train_subset = Subset(full_dataset, train_idx)
-    val_subset   = Subset(full_dataset, val_idx)
-    test_subset  = Subset(full_dataset, test_idx)
+    # 2) Drei Dataset-Instanzen mit passenden Transforms
+    train_dataset = BUSIDataset('./busi', transform=utils.get_train_transforms())
+    val_dataset   = BUSIDataset('./busi', transform=utils.get_val_transforms())
+    test_dataset  = BUSIDataset('./busi', transform=utils.get_val_transforms())
 
-    # Sparse-Train-Subset aus train_idx
-    # n_sparse = max(1, int(0.05 * len(train_idx)))   # z.B. 5% der Trainingsdaten
-    n_sparse = max(1, SAMPLES)   # z.B. 5% der Trainingsdaten
-    sparse_idx = rng.choice(train_idx, size=n_sparse, replace=False)
-    train_sparse_subset = Subset(full_dataset, sparse_idx)
+    # 3) Subsets bauen (Indices sind identisch, nur Transforms unterscheiden sich)
+    train_subset = Subset(train_dataset, train_idx)
+    val_subset   = Subset(val_dataset,   val_idx)
+    test_subset  = Subset(test_dataset,  test_idx)
 
+    # 4) Optional: Sparse-Training aus Trainingssplit ziehen
+    n_sparse = min(len(train_idx), max(1, SAMPLES))
+    rng_sparse = np.random.default_rng(SEED)        # abhängig von --seed
+    sparse_idx = rng_sparse.choice(train_idx, size=n_sparse, replace=False)
 
+    train_sparse_subset = Subset(train_dataset, sparse_idx)
+
+    # 5) DataLoader
     dataloader_train = DataLoader(train_sparse_subset, batch_size=BATCH_SIZE, shuffle=True)
-    # dataloader_train_sparse = DataLoader(train_sparse_subset, batch_size=BATCH_SIZE, shuffle=True)
-    dataloader_val = DataLoader(val_subset, batch_size=BATCH_SIZE*2, shuffle=False)
-    dataloader_test = DataLoader(test_subset, batch_size=BATCH_SIZE*2, shuffle=False)
-        
+    dataloader_val   = DataLoader(val_subset, batch_size=BATCH_SIZE*2, shuffle=False)
+    dataloader_test  = DataLoader(test_subset, batch_size=BATCH_SIZE*2, shuffle=False)
 
     model = crossattention_segformer.build_segformer_hybrid(checkpoint='nvidia/mit-b5', mode=MODE).to(device)
 
@@ -287,7 +289,10 @@ def train(model, dataloader, optim, device, log_interval=50):
         
         logits = F.interpolate(logits, size=y.shape[-2:], mode="bilinear", align_corners=False)
 
-        loss = ce(logits, y)
+        ce_loss = ce(logits, y)
+        dice_loss = soft_dice_loss(logits, y, ignore_index=None)  # falls du ignore_index nutzt: hier setzen
+        loss = ce_loss + 0.5 * dice_loss
+
         loss.backward()
         optim.step()
 

@@ -1,7 +1,7 @@
 import json
 import numpy as np
 
-def summarize_log_metrics(log_path: str, dataset_key: str = "BreastDM", info=""):
+def summarize_log_metrics(log_path: str, dataset_key: str = "BreastDM", info="", print_results=True):
     """
     Liest ein Logfile im JSON-Format (wie dein 'log.json') und berechnet
     Mittelwert, Maximum und Standardabweichung über alle Epochen
@@ -41,17 +41,90 @@ def summarize_log_metrics(log_path: str, dataset_key: str = "BreastDM", info="")
             "max":  float(arr.max()),
         }
 
-    print(f"\n Summary for '{dataset_key}' {info} ({len(data)} epochs):")
-    for k, v in summary.items():
-        print(f"{k:15s}  mean={v['mean']:.3f}   std={v['std']:.3f}   max={v['max']:.3f}")
+    
+    if print_results:
+        print(f"\n Summary for '{dataset_key}' {info} ({len(data)} epochs):")
+        for k, v in summary.items():
+            print(f"{k:15s}  mean={v['mean']:.3f}   std={v['std']:.3f}   max={v['max']:.3f}")
 
     return summary
 
-baseline_summary = summarize_log_metrics("./logs/baseline_seed0_split1.json", dataset_key="BreastDM", info="Baseline")
-baseline_summary = summarize_log_metrics("./logs/baseline_seed1_split1.json", dataset_key="BreastDM", info="Baseline")
-baseline_summary = summarize_log_metrics("./logs/baseline_seed2_split1.json", dataset_key="BreastDM", info="Baseline")
 
 
-cross_summary    = summarize_log_metrics("./logs/edge_seed0_split1.json", dataset_key="BreastDM", info="Image + Edge")
-cross_summary    = summarize_log_metrics("./logs/edge_seed1_split1.json", dataset_key="BreastDM", info="Image + Edge")
-cross_summary    = summarize_log_metrics("./logs/edge_seed2_split1.json", dataset_key="BreastDM", info="Image + Edge")
+
+
+def show_results(samples, seeds, modality=None, row_name="Base line"):
+    pass
+
+
+samples = [100, 200, 400]
+seeds = [0, 1, 2]
+
+
+# edge
+
+for sample in samples:
+
+    dice_total = []
+    iou_tumor_total = []
+    for seed in seeds:
+        baseline_summary = summarize_log_metrics(f"./logs_cnn/edge_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
+        dice_total.append(baseline_summary['dice']['mean'])
+        iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
+        
+
+    dice = np.round(np.mean(np.array(dice_total)), 2)
+    iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
+
+    dice_std = np.round(np.std(np.array(dice_total)), 2)
+    iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
+
+
+    print(f'Image+Edge, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+
+
+# dct 
+for sample in samples:
+
+    dice_total = []
+    iou_tumor_total = []
+    for seed in seeds:
+        baseline_summary = summarize_log_metrics(f"./logs_cnn/dct_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
+        dice_total.append(baseline_summary['dice']['mean'])
+        iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
+        
+
+    dice = np.round(np.mean(np.array(dice_total)), 2)
+    iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
+
+    dice_std = np.round(np.std(np.array(dice_total)), 2)
+    iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
+
+
+    print(f'Image+DCT, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+
+# fft 
+for sample in samples:
+
+    dice_total = []
+    iou_tumor_total = []
+    for seed in seeds:
+        baseline_summary = summarize_log_metrics(f"./logs_cnn/fft_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
+        dice_total.append(baseline_summary['dice']['mean'])
+        iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
+        
+
+    dice = np.round(np.mean(np.array(dice_total)), 2)
+    iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
+
+    dice_std = np.round(np.std(np.array(dice_total)), 2)
+    iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
+
+
+    print(f'Image+FFT, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+
+
+
+
+
+
