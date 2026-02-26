@@ -57,18 +57,22 @@ def show_results(samples, seeds, modality=None, row_name="Base line"):
     pass
 
 
+
+
 samples = [100, 200, 400]
 seeds = [0, 1, 2]
+mods = ["edge", "dct", "fft"]
+log_file = 'logs_new'
+# log_file_suffix = 'cosine_sim'
 
 
-# edge
 
+# single encoder case
 for sample in samples:
-
     dice_total = []
     iou_tumor_total = []
     for seed in seeds:
-        baseline_summary = summarize_log_metrics(f"./logs_cnn/edge_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
+        baseline_summary = summarize_log_metrics(f"./{log_file}/single_encoder_seed{seed}_samples{sample}_segformer.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
         dice_total.append(baseline_summary['dice']['mean'])
         iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
         
@@ -80,48 +84,32 @@ for sample in samples:
     iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
 
 
-    print(f'Image+Edge, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+    print(f'Image, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
 
 
-# dct 
-for sample in samples:
-
-    dice_total = []
-    iou_tumor_total = []
-    for seed in seeds:
-        baseline_summary = summarize_log_metrics(f"./logs_cnn/dct_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
-        dice_total.append(baseline_summary['dice']['mean'])
-        iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
-        
-
-    dice = np.round(np.mean(np.array(dice_total)), 2)
-    iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
-
-    dice_std = np.round(np.std(np.array(dice_total)), 2)
-    iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
 
 
-    print(f'Image+DCT, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
 
-# fft 
-for sample in samples:
+for mod in mods:
+    for sample in samples:
 
-    dice_total = []
-    iou_tumor_total = []
-    for seed in seeds:
-        baseline_summary = summarize_log_metrics(f"./logs_cnn/fft_seed{seed}_samples{sample}_segformer_cnn.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
-        dice_total.append(baseline_summary['dice']['mean'])
-        iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
-        
+        dice_total = []
+        iou_tumor_total = []
+        for seed in seeds:
+            baseline_summary = summarize_log_metrics(f"./{log_file}/{mod}_seed{seed}_samples{sample}_cosine_sim_001.json", dataset_key="BreastDM_test", info=f"Baseline {sample} Samples", print_results=False)
+            dice_total.append(baseline_summary['dice']['mean'])
+            iou_tumor_total.append(baseline_summary['iou_tumor']['mean'])
+            
 
-    dice = np.round(np.mean(np.array(dice_total)), 2)
-    iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
+        dice = np.round(np.mean(np.array(dice_total)), 2)
+        iou_tumor = np.round(np.mean(np.array(iou_tumor_total)), 2)
 
-    dice_std = np.round(np.std(np.array(dice_total)), 2)
-    iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
+        dice_std = np.round(np.std(np.array(dice_total)), 2)
+        iou_tumor_std = np.round(np.std(np.array(iou_tumor_total)), 2)
 
 
-    print(f'Image+FFT, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+        print(f'Image+{mod}, Samples {sample} ### Dice: {dice} +- {dice_std}, IoU Tumor: {iou_tumor} +- {iou_tumor_std}')
+
 
 
 

@@ -9,7 +9,7 @@ import utils_busi as utils
 import random
 import numpy as np
 import torch
-import crossattention_segformer_resnet as crossattention_segformer
+import crossattention_segformer as crossattention_segformer
 
 
 from losses import soft_dice_loss
@@ -189,7 +189,7 @@ def main():
     dataloader_train = DataLoader(train_sparse_subset, batch_size=BATCH_SIZE, shuffle=True)
     dataloader_val   = DataLoader(val_subset, batch_size=BATCH_SIZE*2, shuffle=False)
     dataloader_test  = DataLoader(test_subset, batch_size=BATCH_SIZE*2, shuffle=False)
-
+    
     model = crossattention_segformer.build_segformer_hybrid(checkpoint='nvidia/mit-b5', mode=MODE).to(device)
 
     optim = torch.optim.AdamW(model.parameters(), lr=LR, weight_decay=1e-4)
@@ -290,7 +290,7 @@ def train(model, dataloader, optim, device, log_interval=50):
         logits = F.interpolate(logits, size=y.shape[-2:], mode="bilinear", align_corners=False)
 
         ce_loss = ce(logits, y)
-        dice_loss = soft_dice_loss(logits, y, ignore_index=None)  # falls du ignore_index nutzt: hier setzen
+        dice_loss = soft_dice_loss(logits, y, ignore_index=None) 
         loss = ce_loss + 0.5 * dice_loss
 
         loss.backward()

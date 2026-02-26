@@ -1,0 +1,378 @@
+{
+    "BreastDM": {
+        "1": {
+            "mean_iou": 64.398,
+            "per_class_iou": {
+                "0": 92.892,
+                "1": 35.905
+            },
+            "dice": 52.839,
+            "iou_tumor": 35.905,
+            "recall": 37.663,
+            "precision": 88.497,
+            "specificity": 99.446
+        },
+        "2": {
+            "mean_iou": 68.311,
+            "per_class_iou": {
+                "0": 89.789,
+                "1": 46.833
+            },
+            "dice": 63.791,
+            "iou_tumor": 46.833,
+            "recall": 81.155,
+            "precision": 52.547,
+            "specificity": 91.705
+        },
+        "3": {
+            "mean_iou": 77.375,
+            "per_class_iou": {
+                "0": 94.358,
+                "1": 60.392
+            },
+            "dice": 75.305,
+            "iou_tumor": 60.392,
+            "recall": 77.899,
+            "precision": 72.879,
+            "specificity": 96.719
+        },
+        "4": {
+            "mean_iou": 78.287,
+            "per_class_iou": {
+                "0": 95.241,
+                "1": 61.334
+            },
+            "dice": 76.033,
+            "iou_tumor": 61.334,
+            "recall": 69.031,
+            "precision": 84.617,
+            "specificity": 98.579
+        },
+        "5": {
+            "mean_iou": 76.192,
+            "per_class_iou": {
+                "0": 94.962,
+                "1": 57.422
+            },
+            "dice": 72.953,
+            "iou_tumor": 57.422,
+            "recall": 62.575,
+            "precision": 87.459,
+            "specificity": 98.984
+        },
+        "6": {
+            "mean_iou": 82.171,
+            "per_class_iou": {
+                "0": 95.748,
+                "1": 68.594
+            },
+            "dice": 81.371,
+            "iou_tumor": 68.594,
+            "recall": 83.576,
+            "precision": 79.28,
+            "specificity": 97.528
+        },
+        "7": {
+            "mean_iou": 79.837,
+            "per_class_iou": {
+                "0": 95.774,
+                "1": 63.9
+            },
+            "dice": 77.974,
+            "iou_tumor": 63.9,
+            "recall": 68.442,
+            "precision": 90.591,
+            "specificity": 99.195
+        },
+        "8": {
+            "mean_iou": 76.847,
+            "per_class_iou": {
+                "0": 95.311,
+                "1": 58.384
+            },
+            "dice": 73.724,
+            "iou_tumor": 58.384,
+            "recall": 60.706,
+            "precision": 93.852,
+            "specificity": 99.55
+        },
+        "9": {
+            "mean_iou": 85.137,
+            "per_class_iou": {
+                "0": 96.714,
+                "1": 73.56
+            },
+            "dice": 84.766,
+            "iou_tumor": 73.56,
+            "recall": 82.383,
+            "precision": 87.291,
+            "specificity": 98.642
+        },
+        "10": {
+            "mean_iou": 83.475,
+            "per_class_iou": {
+                "0": 96.476,
+                "1": 70.474
+            },
+            "dice": 82.68,
+            "iou_tumor": 70.474,
+            "recall": 76.3,
+            "precision": 90.225,
+            "specificity": 99.064
+        },
+        "11": {
+            "mean_iou": 84.127,
+            "per_class_iou": {
+                "0": 96.631,
+                "1": 71.623
+            },
+            "dice": 83.466,
+            "iou_tumor": 71.623,
+            "recall": 77.066,
+            "precision": 91.024,
+            "specificity": 99.14
+        },
+        "12": {
+            "mean_iou": 83.485,
+            "per_class_iou": {
+                "0": 96.485,
+                "1": 70.485
+            },
+            "dice": 82.688,
+            "iou_tumor": 70.485,
+            "recall": 76.171,
+            "precision": 90.423,
+            "specificity": 99.087
+        },
+        "13": {
+            "mean_iou": 84.315,
+            "per_class_iou": {
+                "0": 96.571,
+                "1": 72.059
+            },
+            "dice": 83.761,
+            "iou_tumor": 72.059,
+            "recall": 79.895,
+            "precision": 88.019,
+            "specificity": 98.769
+        },
+        "14": {
+            "mean_iou": 82.697,
+            "per_class_iou": {
+                "0": 96.312,
+                "1": 69.082
+            },
+            "dice": 81.714,
+            "iou_tumor": 69.082,
+            "recall": 74.864,
+            "precision": 89.944,
+            "specificity": 99.053
+        },
+        "15": {
+            "mean_iou": 85.606,
+            "per_class_iou": {
+                "0": 96.886,
+                "1": 74.326
+            },
+            "dice": 85.272,
+            "iou_tumor": 74.326,
+            "recall": 81.32,
+            "precision": 89.628,
+            "specificity": 98.935
+        },
+        "16": {
+            "mean_iou": 85.616,
+            "per_class_iou": {
+                "0": 96.837,
+                "1": 74.396
+            },
+            "dice": 85.318,
+            "iou_tumor": 74.396,
+            "recall": 82.777,
+            "precision": 88.021,
+            "specificity": 98.725
+        },
+        "17": {
+            "mean_iou": 82.289,
+            "per_class_iou": {
+                "0": 96.229,
+                "1": 68.349
+            },
+            "dice": 81.199,
+            "iou_tumor": 68.349,
+            "recall": 74.063,
+            "precision": 89.858,
+            "specificity": 99.054
+        },
+        "18": {
+            "mean_iou": 85.727,
+            "per_class_iou": {
+                "0": 96.98,
+                "1": 74.474
+            },
+            "dice": 85.37,
+            "iou_tumor": 74.474,
+            "recall": 79.631,
+            "precision": 91.999,
+            "specificity": 99.216
+        },
+        "19": {
+            "mean_iou": 80.414,
+            "per_class_iou": {
+                "0": 95.845,
+                "1": 64.983
+            },
+            "dice": 78.775,
+            "iou_tumor": 64.983,
+            "recall": 70.398,
+            "precision": 89.416,
+            "specificity": 99.057
+        },
+        "20": {
+            "mean_iou": 83.302,
+            "per_class_iou": {
+                "0": 96.457,
+                "1": 70.148
+            },
+            "dice": 82.455,
+            "iou_tumor": 70.148,
+            "recall": 75.594,
+            "precision": 90.686,
+            "specificity": 99.121
+        },
+        "21": {
+            "mean_iou": 84.37,
+            "per_class_iou": {
+                "0": 96.697,
+                "1": 72.042
+            },
+            "dice": 83.749,
+            "iou_tumor": 72.042,
+            "recall": 77.133,
+            "precision": 91.607,
+            "specificity": 99.2
+        },
+        "22": {
+            "mean_iou": 84.973,
+            "per_class_iou": {
+                "0": 96.812,
+                "1": 73.134
+            },
+            "dice": 84.483,
+            "iou_tumor": 73.134,
+            "recall": 78.537,
+            "precision": 91.403,
+            "specificity": 99.164
+        },
+        "23": {
+            "mean_iou": 85.469,
+            "per_class_iou": {
+                "0": 96.776,
+                "1": 74.162
+            },
+            "dice": 85.164,
+            "iou_tumor": 74.162,
+            "recall": 83.304,
+            "precision": 87.11,
+            "specificity": 98.605
+        },
+        "24": {
+            "mean_iou": 85.524,
+            "per_class_iou": {
+                "0": 96.805,
+                "1": 74.243
+            },
+            "dice": 85.218,
+            "iou_tumor": 74.243,
+            "recall": 82.941,
+            "precision": 87.624,
+            "specificity": 98.674
+        },
+        "25": {
+            "mean_iou": 84.684,
+            "per_class_iou": {
+                "0": 96.743,
+                "1": 72.625
+            },
+            "dice": 84.142,
+            "iou_tumor": 72.625,
+            "recall": 78.231,
+            "precision": 91.02,
+            "specificity": 99.126
+        },
+        "26": {
+            "mean_iou": 86.096,
+            "per_class_iou": {
+                "0": 97.043,
+                "1": 75.15
+            },
+            "dice": 85.812,
+            "iou_tumor": 75.15,
+            "recall": 80.738,
+            "precision": 91.567,
+            "specificity": 99.158
+        },
+        "27": {
+            "mean_iou": 85.33,
+            "per_class_iou": {
+                "0": 96.838,
+                "1": 73.822
+            },
+            "dice": 84.94,
+            "iou_tumor": 73.822,
+            "recall": 80.521,
+            "precision": 89.872,
+            "specificity": 98.973
+        },
+        "28": {
+            "mean_iou": 86.413,
+            "per_class_iou": {
+                "0": 97.049,
+                "1": 75.777
+            },
+            "dice": 86.22,
+            "iou_tumor": 75.777,
+            "recall": 83.123,
+            "precision": 89.556,
+            "specificity": 98.903
+        },
+        "29": {
+            "mean_iou": 84.331,
+            "per_class_iou": {
+                "0": 96.692,
+                "1": 71.971
+            },
+            "dice": 83.701,
+            "iou_tumor": 71.971,
+            "recall": 76.989,
+            "precision": 91.695,
+            "specificity": 99.211
+        },
+        "30": {
+            "mean_iou": 86.208,
+            "per_class_iou": {
+                "0": 97.057,
+                "1": 75.358
+            },
+            "dice": 85.948,
+            "iou_tumor": 75.358,
+            "recall": 81.201,
+            "precision": 91.284,
+            "specificity": 99.122
+        }
+    },
+    "BreastDM_test": {
+        "28": {
+            "mean_iou": 80.252,
+            "per_class_iou": {
+                "0": 95.067,
+                "1": 65.438
+            },
+            "dice": 79.109,
+            "iou_tumor": 65.438,
+            "recall": 84.784,
+            "precision": 74.146,
+            "specificity": 96.688
+        }
+    }
+}

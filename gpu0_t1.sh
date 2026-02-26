@@ -4,7 +4,7 @@ GPU=0
 EPOCHS=30
 LR=5e-5
 BATCH=8
-LOSS_COEF=0.5
+LOSS_COEF=0.1
 SELECT_METRIC=dice
 
 MODES=("edge" "fft" "dct")
@@ -13,7 +13,7 @@ SEEDS=(0 1 2)
 
 SCRIPT=train_busi_cosine_sim.py
 CKPT_DIR=./checkpoints
-LOG_DIR=./logs_cosine_sim
+LOG_DIR=./logs_new
 
 mkdir -p ${CKPT_DIR}
 mkdir -p ${LOG_DIR}
@@ -22,8 +22,8 @@ for MODE in "${MODES[@]}"; do
   for N in "${SAMPLES[@]}"; do
     for SEED in "${SEEDS[@]}"; do
 
-      CKPT_PATH=${CKPT_DIR}/${MODE}_seed${SEED}_samples${N}_cosine_sim_loss_coef05.pt
-      LOG_PATH=${LOG_DIR}/${MODE}_seed${SEED}_samples${N}_cosine_sim_loss_coef05.json
+      CKPT_PATH=${CKPT_DIR}/${MODE}_seed${SEED}_samples${N}_cosine_sim_${LOSS_COEF}.pt
+      LOG_PATH=${LOG_DIR}/${MODE}_seed${SEED}_samples${N}_cosine_sim_${LOSS_COEF}.json
 
       echo "Running: mode=${MODE}, samples=${N}, seed=${SEED}"
 

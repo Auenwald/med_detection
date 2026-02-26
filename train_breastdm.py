@@ -10,6 +10,8 @@ import random
 import numpy as np
 import torch
 
+from losses import soft_dice_loss
+
 
 
 def _bin_metrics_from_confmat(confmat: torch.Tensor, eps: float = 1e-6):
@@ -289,9 +291,9 @@ def train(model, dataloader, optim, device, log_interval=50):
         
         logits = F.interpolate(logits, size=y.shape[-2:], mode="bilinear", align_corners=False)
 
-        loss = ce(logits, y)
-        loss.backward()
-        optim.step()
+        ce_loss = ce(logits, y)
+        dice_loss = soft_dice_loss(logits, y, ignore_index=None)  # falls du ignore_index nutzt: hier setzen
+        loss = ce_loss + 0.5 * dice_loss
 
         # pixel accuracy 
         with torch.no_grad():
